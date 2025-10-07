@@ -1,0 +1,73 @@
+/* Login / Signup page styling */
+
+/*
+ * The login/signup page now follows the same light theme used on the dashboard.
+ * A soft blue gradient and darker text colours give a friendlier first impression.
+ */
+.ae-auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #f2f7fc 0%, #f7faff 100%);
+  color: #374151;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+/* card now uses white background with light border and smaller shadow */
+.ae-auth-card {
+  width: 380px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 22px 20px 18px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.ae-auth-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.ae-auth-logo { width: 36px; height: 36px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
+.ae-auth-title { font-weight: 700; font-size: 18px; }
+
+.ae-tabs { display: flex; gap: 8px; margin: 8px 0 16px; }
+.ae-tab { flex: 1; padding: 10px; text-align: center; border-radius: 8px; cursor: pointer; border: 1px solid rgba(255,255,255,0.08); color: #cbd5e1; }
+/* tab active uses primary accent colour */
+.ae-tab.active {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+.ae-field { margin-bottom: 12px; }
+.ae-field label { display: block; font-size: 12px; color: #aab0c0; margin-bottom: 6px; }
+/* inputs: lighter background & darker text */
+.ae-input {
+  width: 100%;
+  background: #f9fafb;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  outline: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.ae-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ae-actions { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 8px; }
+/* primary button uses bright blue accent */
+.ae-btn {
+  background: #3b82f6;
+  border: none;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.ae-btn:hover { background: #2563eb; }
+.ae-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+/* link colour updated to primary accent */
+.ae-link {
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 13px;
+}
+.ae-error { color: #fecaca; margin: 8px 0; min-height: 18px; font-size: 13px; }
+

@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16
+    container_name: ai-job-assistant-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/init:/docker-entrypoint-initdb.d:ro
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai-job-assistant-backend
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: ai_job_assistant
+      JWT_KEY: dev-secret
+      JWT_EXPIRES_IN_MIN: "60"
+      HF_HOME: /cache/hf
+      TMPDIR: /tmp
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    volumes:
+      - hfcache:/cache/hf
+
+volumes:
+  pgdata:
+  hfcache:

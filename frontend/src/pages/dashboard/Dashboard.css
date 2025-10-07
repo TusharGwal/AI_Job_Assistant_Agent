@@ -1,0 +1,159 @@
+/* Dashboard page styling */
+
+/*
+ * A lighter, more modern colour palette to clearly separate the new AI Job Assistant
+ * interface from the original dark‑themed design. The dashboard now uses
+ * soft blues and greys for backgrounds with darker text for improved contrast.
+ */
+.ae-root {
+  min-height: 100vh;
+  /* soft gradient from light blue to off white */
+  background: linear-gradient(180deg, #f2f7fc 0%, #f7faff 100%);
+  color: #374151; /* dark slate for primary text */
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.ae-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+.ae-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.ae-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ae-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+
+.ae-title {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.3px;
+}
+
+.ae-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+}
+
+/* cards are now white with subtle borders and soft shadows */
+.ae-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* card headings use a darker tone for readability */
+.ae-card h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #1f2937;
+}
+
+.ae-field { margin-bottom: 12px; }
+/* form labels and inputs updated for light theme */
+.ae-field label {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+.ae-input,
+.ae-textarea {
+  width: 100%;
+  background: #f9fafb;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  outline: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.ae-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.ae-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+/* primary and secondary buttons with cheerful colours */
+.ae-btn {
+  background: #3b82f6; /* bright blue */
+  border: none;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.ae-btn:hover { background: #2563eb; }
+.ae-btn.secondary {
+  background: #10b981; /* emerald */
+}
+.ae-btn.secondary:hover { background: #059669; }
+.ae-btn.ghost {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+.ae-btn.ghost:hover {
+  background: #f3f4f6;
+}
+.ae-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* informational and error messages */
+.ae-note { font-size: 12px; color: #6b7280; }
+.ae-error { color: #dc2626; margin: 8px 0; }
+
+/* badge uses accent colour on light background */
+.ae-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #facc15; /* amber */
+  color: #1f2937;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+/* keyword chips for matching/missing words */
+.ae-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ae-chip {
+  background: #f1f5f9;
+  border: 1px solid #d1d5db;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #374151;
+}
+.ae-chip.miss {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+@media (max-width: 960px) {
+  .ae-grid { grid-template-columns: 1fr; }
+}
+
